@@ -44,8 +44,8 @@ An autonomous, multi-modal personal AI assistant capable of real-time voice conv
 ### 1. Clone the Repository
 
 ```powershell
-git clone https://github.com/deestudio028-droid/jarvis.git
-cd jarvis
+git clone https://github.com/dhakshinadhachu10/jarvis-ai.git
+cd jarvis-ai
 ```
 
 ### 2. Set Up a Python Virtual Environment
