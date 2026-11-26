@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JARVIS — Advanced AI Assistant</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #101827;
+      --panel-2: #162033;
+      --cyan: #00d4ff;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --text: #e6edf7;
+      --muted: #9aa8bd;
+      --line: #243047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0,212,255,.13), transparent 34rem),
+        radial-gradient(circle at 88% 0%, rgba(139,92,246,.14), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; }
+    .mark {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #04101c;
+      font-size: 20px; box-shadow: 0 0 30px rgba(0,212,255,.25);
+    }
+    .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav a:hover { color: var(--cyan); }
+    .hero { padding: 72px 0 48px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+    h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -.03em; }
+    h1 span { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 660px; margin: 0 0 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 18px; border-radius: 10px; text-decoration: none;
+      font-weight: 700; font-size: 14px; border: 1px solid var(--line);
+      background: var(--panel-2); transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .btn.primary { background: linear-gradient(135deg, var(--cyan), var(--purple)); color: #06101e; border: 0; }
+    .orb {
+      width: 260px; height: 260px; margin: auto; border-radius: 50%; position: relative;
+      background: radial-gradient(circle at 40% 35%, #b8f6ff, var(--cyan) 28%, #0b2b45 68%, #050a12 100%);
+      box-shadow: 0 0 80px rgba(0,212,255,.25), inset -20px -20px 60px rgba(0,0,0,.55);
+      animation: float 5s ease-in-out infinite;
+    }
+    .orb::before, .orb::after {
+      content: ""; position: absolute; inset: -22px; border-radius: 50%;
+      border: 1px solid rgba(0,212,255,.22);
+    }
+    .orb::after { inset: -48px; border-color: rgba(139,92,246,.18); }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    section { padding: 40px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 26px; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line);
+      border-radius: 16px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .tag { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--cyan); margin-bottom: 8px; }
+    pre {
+      background: #050912; border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+      overflow-x: auto; color: #cfe3ff; font-size: 13px;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .note {
+      border-left: 3px solid var(--green); background: rgba(34,197,94,.07);
+      padding: 14px 16px; border-radius: 0 12px 12px 0; color: var(--muted);
+    }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .orb { width: 200px; height: 200px; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="mark">J</div><span>JARVIS / MARK LI</span></div>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#setup">Setup</a>
+        <a href="https://github.com/dhakshinadhachu10/jarvis-ai/tree/jarvis-complete">Source</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Your autonomous<br><span>AI assistant</span></h1>
+          <p class="lead">
+            Voice conversations, system automation, vision, local LLM support, WhatsApp calling,
+            and a plugin engine — built as a Windows desktop assistant with a web remote-control dashboard.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/dhakshinadhachu10/jarvis-ai/tree/jarvis-complete">View completed code</a>
+            <a class="btn" href="https://github.com/dhakshinadhachu10/jarvis-ai/archive/refs/heads/jarvis-complete.zip">Download ZIP</a>
+            <a class="btn" href="#setup">Quick start</a>
+          </div>
+        </div>
+        <div class="orb" aria-hidden="true"></div>
+      </div>
+
+      <div class="note">
+        This page is the public project site. The full JARVIS app runs locally on Windows — it needs
+        your microphone, camera, WhatsApp Desktop, Ollama and virtual audio devices, so it cannot run
+        entirely on Vercel.
+      </div>
+
+      <section id="features">
+        <h2>What JARVIS can do</h2>
+        <div class="grid">
+          <div class="card"><div class="tag">Voice</div><h3>Real-time conversation</h3><p>Streaming Gemini Live or local Ollama intelligence with speech input and output.</p></div>
+          <div class="card"><div class="tag">Automation</div><h3>Desktop control</h3><p>Open apps, control windows, browse the web, manage files and monitor system health.</p></div>
+          <div class="card"><div class="tag">Plugins</div><h3>Zero-code skills</h3><p>Drop a Python file into the plugins folder and JARVIS discovers it at startup.</p></div>
+          <div class="card"><div class="tag">Calls</div><h3>WhatsApp bridge</h3><p>Two-way voice calls using loopback audio, VAD, Whisper STT, Ollama and EdgeTTS.</p></div>
+          <div class="card"><div class="tag">Vision</div><h3>Screen &amp; camera</h3><p>Screen capture, webcam overlays and image-aware assistance through the HUD.</p></div>
+          <div class="card"><div class="tag">Safety</div><h3>Simulation first</h3><p>Drone hardware transmission is disabled by default and needs explicit opt-in.</p></div>
+        </div>
+      </section>
+
+      <section id="setup">
+        <h2>Quick start</h2>
+        <pre><code>git clone https://github.com/dhakshinadhachu10/jarvis-ai.git
+cd jarvis-ai
+git checkout jarvis-complete
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy config\api_keys.json.example config\api_keys.json
+.venv\Scripts\python.exe main.py</code></pre>
+        <p class="lead" style="font-size:15px;margin-top:18px">
+          Add your Gemini API key to <code>config/api_keys.json</code>. For offline intelligence, install
+          Ollama and run <code>ollama pull llama3.2</code> plus <code>ollama serve</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Verification</h2>
+        <pre><code>.venv\Scripts\python.exe -m pytest -q
+# 50 passed</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      JARVIS (MARK LI) — personal, non-commercial educational project. Licensed CC BY-NC 4.0.
+    </footer>
+  </div>
+</body>
+</html>
